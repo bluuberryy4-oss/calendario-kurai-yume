@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calendário da Terra dos Sonhos — Kurai Yume</title>
+
   <style>
     :root {
       --bg-obsidian: #c4c2de;
@@ -11,8 +12,11 @@
       --day-hover: #bab6e6;
       --text-main: #2a283e;
       --text-muted: #5a577a;
-      --title-green: #147a58;
-      --accent-purple: #6441a5;
+
+      /* PALETA ATUALIZADA */
+      --title-green: #65639A;
+      --accent-purple: #65639A;
+
       --border-color: #a9a6ca;
     }
 
@@ -80,7 +84,7 @@
     }
 
     button:hover, select:hover {
-      background: rgba(100, 65, 165, 0.12);
+      background: rgba(101, 99, 154, 0.12);
       border-color: var(--accent-purple);
     }
 
@@ -191,20 +195,32 @@
       border-radius: 8px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .event-info {
+      flex: 1 1 180px;
     }
 
     .event-info h3 {
       font-size: 0.95rem;
       color: var(--title-green);
-      margin-bottom: 3px;
+      margin-bottom: 5px;
     }
 
     .event-info p {
       font-size: 0.82rem;
       color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .event-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
     }
 
     .note-link {
@@ -224,13 +240,19 @@
     }
   </style>
 </head>
+
 <body>
 
 <div class="calendar-container">
-  <div class="top-title">Calendário da Terra dos Sonhos</div>
+
+  <div class="top-title">
+    Calendário da Terra dos Sonhos
+  </div>
 
   <div class="header">
-    <div class="month-title" id="activeMonthTitle">Mysticis</div>
+    <div class="month-title" id="activeMonthTitle">
+      Mysticis
+    </div>
 
     <div class="nav-controls">
       <button id="prevBtn" title="Mês anterior">◀</button>
@@ -246,13 +268,20 @@
       <h3 id="eventTitle"></h3>
       <p id="eventDesc"></p>
     </div>
-    <a id="eventLink" class="note-link" href="#" target="_top" style="display: none;">Abrir nota ↗</a>
+
+    <div class="event-links" id="eventLinks"></div>
   </div>
+
 </div>
 
 <script>
-  const PUBLISH_BASE_URL = "https://publish.obsidian.md/kuraiyume";
-  const WEEKDAYS = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"];
+
+  const PUBLISH_BASE_URL =
+    "https://publish.obsidian.md/kuraiyume";
+
+  const WEEKDAYS = [
+    "SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"
+  ];
 
   const MONTHS = [
     { name: "1. Mysticis", days: 28 },
@@ -272,129 +301,421 @@
   ];
 
   const EVENTS = {
+
     "1-1": {
       title: "Início do Ciclo",
       desc: "Primeiro dia do ano em Mysticis.",
       noteSlug: "Cultura/Inicio-do-Ciclo"
     },
+
+    "1-6": {
+      title: "Aniversário de Alf",
+      desc: "Hoje é aniversário de Alf!",
+      characters: [
+        {
+          name: "Abrir ficha de Alf ↗",
+          noteSlug: "Personagens/Personagens do Orfanato/Alf"
+        }
+      ]
+    },
+
+    "2-1": {
+      title: "Aniversário de Emma",
+      desc: "Hoje é aniversário de Emma!",
+      characters: [
+        {
+          name: "Abrir ficha de Emma ↗",
+          noteSlug: "Personagens/Personagens do Orfanato/Emma"
+        }
+      ]
+    },
+
+    "6-10": {
+      title: "Aniversário de Susie",
+      desc: "Hoje é aniversário de Susie!",
+      characters: [
+        {
+          name: "Abrir ficha de Susie ↗",
+          noteSlug: "Personagens/Personagens do Orfanato/Susie"
+        }
+      ]
+    },
+
+    "6-17": {
+      title: "Aniversário de Mei Lee",
+      desc: "Hoje é aniversário de Mei Lee!",
+      characters: [
+        {
+          name: "Abrir ficha de Mei Lee ↗",
+          noteSlug: "Personagens/Personagens de Yanguó/Mei Lee"
+        }
+      ]
+    },
+
+    "7-4": {
+      title: "Aniversário de Constance",
+      desc: "Hoje é aniversário de Constance!",
+      characters: [
+        {
+          name: "Abrir ficha de Constance ↗",
+          noteSlug: "Personagens/Personagens de Luminousea/Constance"
+        }
+      ]
+    },
+
+    "7-5": {
+      title: "Aniversário de Vionnet",
+      desc: "Hoje é aniversário de Vionnet!",
+      characters: [
+        {
+          name: "Abrir ficha de Vionnet ↗",
+          noteSlug: "Personagens/Personagens de Luminousea/Vionnet"
+        }
+      ]
+    },
+
+    "7-15": {
+      title: "Aniversário de Noémie",
+      desc: "Hoje é aniversário de Noémie, do Orfanato!",
+      characters: [
+        {
+          name: "Abrir ficha de Noémie ↗",
+          noteSlug: "Personagens/Personagens do Orfanato/Noémie"
+        }
+      ]
+    },
+
+    "9-28": {
+      title: "Aniversário de Arwynn",
+      desc: "Hoje é aniversário de Arwynn!",
+      characters: [
+        {
+          name: "Abrir ficha de Arwynn ↗",
+          noteSlug: "Personagens/Personagens de Grannithia/Arwynn"
+        }
+      ]
+    },
+
+    "10-1": {
+      title: "Aniversário de Erik",
+      desc: "Hoje é aniversário de Erik!",
+      characters: [
+        {
+          name: "Abrir ficha de Erik ↗",
+          noteSlug: "Personagens/Personagens de Lunnanuova/Erik"
+        }
+      ]
+    },
+
+    "10-13": {
+      title: "Aniversário de Caelum",
+      desc: "Hoje é aniversário de Caelum!",
+      characters: [
+        {
+          name: "Abrir ficha de Caelum ↗",
+          noteSlug: "Personagens/Personagens de Grannithia/Caelum"
+        }
+      ]
+    },
+
+    "10-28": {
+      title: "Aniversário de Tsukiyomi",
+      desc: "Hoje é aniversário de Tsukiyomi!",
+      characters: [
+        {
+          name: "Abrir ficha de Tsukiyomi ↗",
+          noteSlug: "Personagens/Personagens de Lunnanuova/Tsukiyomi"
+        }
+      ]
+    },
+
+    "11-11": {
+      title: "Aniversário dos gêmeos Eleanor e Elliott",
+      desc: "Hoje é aniversário de Eleanor e Elliott! Os gêmeos compartilham esta data.",
+      characters: [
+        {
+          name: "Abrir ficha de Eleanor ↗",
+          noteSlug: "Personagens/Personagens de Alchemoria/Eleanor"
+        },
+        {
+          name: "Abrir ficha de Elliott ↗",
+          noteSlug: "Personagens/Personagens do Orfanato/Elliott"
+        }
+      ]
+    },
+
+    "12-9": {
+      title: "Aniversário de Clara",
+      desc: "Hoje é aniversário de Clara!",
+      characters: [
+        {
+          name: "Abrir ficha de Clara ↗",
+          noteSlug: "Personagens/Personagens do Orfanato/Clara"
+        }
+      ]
+    },
+
     "memoria": {
       title: "Dia da Memória",
       desc: "Um dia reservado para as pessoas olharem para trás, valorizarem e agradecerem cada memória construída durante o ano e realizarem suas preces para o próximo ciclo.",
       noteSlug: "Cultura/Dia-da-Memoria"
     }
+
   };
 
   let currentIndex = 0;
-  const monthSelect = document.getElementById("monthSelect");
-  const activeMonthTitle = document.getElementById("activeMonthTitle");
-  const calendarView = document.getElementById("calendarView");
-  const eventPanel = document.getElementById("eventPanel");
-  const eventTitle = document.getElementById("eventTitle");
-  const eventDesc = document.getElementById("eventDesc");
-  const eventLink = document.getElementById("eventLink");
 
-  MONTHS.forEach((m, idx) => {
-    const opt = document.createElement("option");
-    opt.value = idx;
-    opt.textContent = m.name;
-    monthSelect.appendChild(opt);
+  const monthSelect =
+    document.getElementById("monthSelect");
+
+  const activeMonthTitle =
+    document.getElementById("activeMonthTitle");
+
+  const calendarView =
+    document.getElementById("calendarView");
+
+  const eventPanel =
+    document.getElementById("eventPanel");
+
+  const eventTitle =
+    document.getElementById("eventTitle");
+
+  const eventDesc =
+    document.getElementById("eventDesc");
+
+  const eventLinks =
+    document.getElementById("eventLinks");
+
+
+  MONTHS.forEach((month, index) => {
+    const option = document.createElement("option");
+
+    option.value = index;
+    option.textContent = month.name;
+
+    monthSelect.appendChild(option);
   });
 
-  function showEventDetails(key, defaultTitle) {
-    const ev = EVENTS[key];
-    eventPanel.style.display = "flex";
 
-    if (ev) {
-      eventTitle.textContent = ev.title;
-      eventDesc.textContent = ev.desc;
-      if (ev.noteSlug) {
-        eventLink.href = `${PUBLISH_BASE_URL}/${ev.noteSlug}`;
-        eventLink.style.display = "inline-block";
-      } else {
-        eventLink.style.display = "none";
-      }
-    } else {
-      eventTitle.textContent = defaultTitle;
-      eventDesc.textContent = "Nenhum evento registrado nesta data.";
-      eventLink.style.display = "none";
-    }
+  function makeNoteLink(label, noteSlug) {
+
+    const link = document.createElement("a");
+
+    link.className = "note-link";
+
+    link.href =
+      `${PUBLISH_BASE_URL}/${noteSlug
+        .split("/")
+        .map(encodeURIComponent)
+        .join("/")}`;
+
+    link.target = "_top";
+    link.textContent = label;
+
+    return link;
   }
 
+
+  function showEventDetails(key, defaultTitle) {
+
+    const event = EVENTS[key];
+
+    eventPanel.style.display = "flex";
+    eventLinks.replaceChildren();
+
+    if (event) {
+
+      eventTitle.textContent = event.title;
+      eventDesc.textContent = event.desc;
+
+      if (event.characters) {
+
+        event.characters.forEach(character => {
+
+          eventLinks.appendChild(
+            makeNoteLink(
+              character.name,
+              character.noteSlug
+            )
+          );
+
+        });
+
+      } else if (event.noteSlug) {
+
+        eventLinks.appendChild(
+          makeNoteLink(
+            "Abrir nota ↗",
+            event.noteSlug
+          )
+        );
+
+      }
+
+    } else {
+
+      eventTitle.textContent = defaultTitle;
+
+      eventDesc.textContent =
+        "Nenhum evento registrado nesta data.";
+
+    }
+
+  }
+
+
   function render() {
+
     const current = MONTHS[currentIndex];
+
     monthSelect.value = currentIndex;
-    activeMonthTitle.textContent = current.name.replace(/^\d+\.\s*/, "");
+
+    activeMonthTitle.textContent =
+      current.name.replace(/^\d+\.\s*/, "");
+
     eventPanel.style.display = "none";
 
+
     if (current.special) {
-      const evMem = EVENTS["memoria"];
-      const linkHtml = evMem && evMem.noteSlug
-        ? `<a class="note-link" href="${PUBLISH_BASE_URL}/${evMem.noteSlug}" target="_top">Abrir nota do Dia da Memória ↗</a>`
-        : "";
+
+      const memoryEvent = EVENTS["memoria"];
 
       calendarView.innerHTML = `
         <div class="special-day-card">
-          <span class="badge">Dia 365 • Fora dos Meses</span>
+
+          <span class="badge">
+            Dia 365 • Fora dos Meses
+          </span>
+
           <h2>Dia da Memória</h2>
-          <p>${evMem ? evMem.desc : "Relembre, preserve e floresça."}</p>
-          ${linkHtml}
+
+          <p>
+            ${memoryEvent
+              ? memoryEvent.desc
+              : "Relembre, preserve e floresça."}
+          </p>
+
         </div>
       `;
+
+      if (memoryEvent && memoryEvent.noteSlug) {
+
+        calendarView
+          .querySelector(".special-day-card")
+          .appendChild(
+            makeNoteLink(
+              "Abrir nota do Dia da Memória ↗",
+              memoryEvent.noteSlug
+            )
+          );
+
+      }
+
       return;
     }
+
 
     calendarView.innerHTML = `
       <div class="weekdays" id="weekdaysRow"></div>
       <div class="days-grid" id="daysGrid"></div>
     `;
 
-    const wRow = document.getElementById("weekdaysRow");
-    const dGrid = document.getElementById("daysGrid");
+    const weekdaysRow =
+      document.getElementById("weekdaysRow");
+
+    const daysGrid =
+      document.getElementById("daysGrid");
+
 
     WEEKDAYS.forEach(day => {
+
       const div = document.createElement("div");
+
       div.textContent = day;
-      wRow.appendChild(div);
+
+      weekdaysRow.appendChild(div);
+
     });
 
+
     const monthNum = currentIndex + 1;
-    const cleanName = current.name.replace(/^\d+\.\s*/, "");
 
-    for (let d = 1; d <= current.days; d++) {
+    const cleanName =
+      current.name.replace(/^\d+\.\s*/, "");
+
+
+    for (let day = 1; day <= current.days; day++) {
+
       const cell = document.createElement("div");
-      cell.className = "day-cell";
-      cell.textContent = d;
 
-      const key = `${monthNum}-${d}`;
+      cell.className = "day-cell";
+      cell.textContent = day;
+
+      const key = `${monthNum}-${day}`;
+
       if (EVENTS[key]) {
         cell.classList.add("has-event");
       }
 
       cell.addEventListener("click", () => {
-        document.querySelectorAll(".day-cell").forEach(c => c.classList.remove("selected"));
+
+        document
+          .querySelectorAll(".day-cell")
+          .forEach(c => c.classList.remove("selected"));
+
         cell.classList.add("selected");
-        showEventDetails(key, `Dia ${d} de ${cleanName}`);
+
+        showEventDetails(
+          key,
+          `Dia ${day} de ${cleanName}`
+        );
+
       });
 
-      dGrid.appendChild(cell);
+      daysGrid.appendChild(cell);
+
     }
+
   }
-  document.getElementById("prevBtn").addEventListener("click", () => {
-    currentIndex = (currentIndex - 1 + MONTHS.length) % MONTHS.length;
+
+
+  document
+    .getElementById("prevBtn")
+    .addEventListener("click", () => {
+
+      currentIndex =
+        (currentIndex - 1 + MONTHS.length) %
+        MONTHS.length;
+
+      render();
+
+    });
+
+
+  document
+    .getElementById("nextBtn")
+    .addEventListener("click", () => {
+
+      currentIndex =
+        (currentIndex + 1) % MONTHS.length;
+
+      render();
+
+    });
+
+
+  monthSelect.addEventListener("change", event => {
+
+    currentIndex = parseInt(event.target.value, 10);
+
     render();
+
   });
 
-  document.getElementById("nextBtn").addEventListener("click", () => {
-    currentIndex = (currentIndex + 1) % MONTHS.length;
-    render();
-  });
-
-  monthSelect.addEventListener("change", (e) => {
-    currentIndex = parseInt(e.target.value, 10);
-    render();
-  });
 
   render();
+
 </script>
+
 </body>
 </html>
