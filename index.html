@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -12,11 +13,8 @@
       --day-hover: #bab6e6;
       --text-main: #2a283e;
       --text-muted: #5a577a;
-
-      /* PALETA ATUALIZADA */
       --title-green: #65639A;
       --accent-purple: #65639A;
-
       --border-color: #a9a6ca;
     }
 
@@ -497,19 +495,26 @@
   });
 
 
+  // Gera automaticamente os links do Obsidian Publish.
+  // Os espaços são convertidos em "+" em vez de "%20".
   function makeNoteLink(label, noteSlug) {
 
     const link = document.createElement("a");
 
     link.className = "note-link";
 
-    link.href =
-      `${PUBLISH_BASE_URL}/${noteSlug
-        .split("/")
-        .map(encodeURIComponent)
-        .join("/")}`;
+    const encodedPath = noteSlug
+      .split("/")
+      .map(segment =>
+        encodeURIComponent(segment).replace(/%20/g, "+")
+      )
+      .join("/");
 
+    link.href = `${PUBLISH_BASE_URL}/${encodedPath}`;
+
+    // Abre a nota na página principal, fora do iframe.
     link.target = "_top";
+
     link.textContent = label;
 
     return link;
